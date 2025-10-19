@@ -26,7 +26,7 @@ async def main():
     bot = Bot(token=os.getenv("TELEGRAM_BOT_TOKEN"))
     dp = Dispatcher()
     dp.include_router(common.router)
-    await dp.start_polling(bot)
+    await dp.start_polling(bot,skip_updates=False)
 
 if __name__ == '__main__':
     asyncio.run(main())
